@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-ink: var(--text-ink);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-line: var(--border-line);
+  --color-line-strong: var(--border-strong);
+  --color-brand: var(--accent-brand);
+  --color-brand-strong: var(--accent-brand-strong);
+  --color-brand-soft: var(--accent-brand-soft);
+  --color-brand-ink: var(--accent-brand-ink);
+  --color-warm: var(--accent-warm);
+  --color-warm-soft: var(--accent-warm-soft);
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-muted: #f2eee6;
+  --text-ink: #13231d;
+  --text-secondary: #394d45;
+  --text-muted: #5d7068;
+  --border-line: #e5dfd5;
+  --border-strong: #d0c8ba;
+  --accent-brand: #1b6b53;
+  --accent-brand-strong: #13503e;
+  --accent-brand-soft: #e6f3ee;
+  --accent-brand-ink: #ffffff;
+  --accent-warm: #c96a2a;
+  --accent-warm-soft: #fcf0e6;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #0b1210;
+  --bg-surface: #121c19;
+  --bg-surface-elevated: #172420;
+  --bg-surface-muted: #1d2d27;
+  --text-ink: #edf3f0;
+  --text-secondary: #c1d0c9;
+  --text-muted: #8ea39a;
+  --border-line: #24352f;
+  --border-strong: #324940;
+  --accent-brand: #39c195;
+  --accent-brand-strong: #58d5ac;
+  --accent-brand-soft: rgba(57, 193, 149, 0.14);
+  --accent-brand-ink: #071912;
+  --accent-warm: #f09e58;
+  --accent-warm-soft: rgba(240, 158, 88, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  button, a, input, select, textarea {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-brand);
+    outline-offset: 2px;
+  }
+}
+
+.card-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  box-shadow: 0 1px 2px rgba(19, 35, 29, 0.04);
+}
+
+.dark .card-surface {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+.hero-grid-bg {
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(27, 107, 83, 0.1), transparent 42%),
+    radial-gradient(circle at 85% 10%, rgba(201, 106, 42, 0.08), transparent 36%),
+    linear-gradient(to right, rgba(27, 107, 83, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 107, 83, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+.dark .hero-grid-bg {
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(57, 193, 149, 0.12), transparent 42%),
+    radial-gradient(circle at 85% 10%, rgba(240, 158, 88, 0.09), transparent 36%),
+    linear-gradient(to right, rgba(57, 193, 149, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(57, 193, 149, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-area {
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 20px !important;
+  }
+}
